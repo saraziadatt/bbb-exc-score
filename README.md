@@ -34,7 +34,7 @@ pip install -r requirements.txt
 
 ### 2. Run the Prediction Notebook
 
-Open: [final_model/bbb_exc_score.ipynb](./final_model/bbb_exc_score_predictions.ipynb)
+Open: [final_model/bbb_exc_score_predictions.ipynb](./final_model/bbb_exc_score_predictions.ipynb)
 
 Run this notebook with `final_model/` as the working directory. In the "Select input" cell, choose input_kind: `SMILES`, `CSV`, `3D SDF`, or `Descriptor CSV`. For file inputs, set `file` to your input file. For direct SMILES input, edit `smiles_space_separated`. For a SMILES CSV, set `smiles_column` to the appropriate column name. Predictions are outputted in the final cell and are saved as a `CSV` in `final_model/`
 
