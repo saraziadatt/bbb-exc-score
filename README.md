@@ -46,6 +46,8 @@ The output includes predicted logBB, the BBBX score, the predicted BBB class, an
 
 The workflow can be rerun from the supplied starting datasets using the scripts below. To reproduce the reported numerical results, use the supplied processed datasets, saved descriptors, fold assignments, and corresponding model and prediction files. Regenerating descriptors or retraining models can introduce numerical differences because of the 3D structure generation. 
 
+Download the four ZIP archives from the [manuscript large-files release](https://github.com/saraziadatt/bbb-exc-score/releases/tag/bbbx-manuscript-large-files-2026-11-02) and extract them into the repository root before reproducing the analyses.
+
 See [00_RUN_COMMANDS.md](./scripts_and_results/00_RUN_COMMANDS.md) for the execution order, commands, and run settings.
 
 ## Scripts Used for the Manuscript
