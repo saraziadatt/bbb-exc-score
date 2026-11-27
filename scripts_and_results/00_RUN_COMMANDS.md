@@ -36,7 +36,7 @@ The balanced external file is `../datasets/inxight_labelled_balanced.csv` (210 c
 
 ## 3. Train the descriptor and frozen-ImageMol models
 
-To train all models used in the manuscript, run the following four commands for each of the variants (random_outerfolds, butina_outerfolds, random_outerfolds_bRo5) as listed. 
+To train all models used in the manuscript, run the commands listed belowfor each of the variants (random_outerfolds, butina_outerfolds, random_outerfolds_bRo5) as listed. 
 
 ### random_outerfolds
 
@@ -95,7 +95,7 @@ python 07_train_baselines_with_threshold_ablation.py \
 ```bash
 python 08_train_gnn_mtl_ablation.py \
   --input ../datasets/druglike_b3db_labelled_outerfolds.csv \
-  --output-dir ./random_outerfolds/gnn_mtl_ablation_hpo_100 \
+  --output-dir ./random_outerfolds/gnn_mtl_ablation_hpo \
   --threshold -1.0 \
   --alpha 1.0 \
   --beta 2.5 \
@@ -227,8 +227,6 @@ python 07_train_baselines_with_threshold_ablation.py \
 
 ## 4. Collect each completed variant
 
-Script 09 has no CLI arguments. Before each invocation, replace its existing `outerfolds_dir`, `model_dirs` and `out` assignments with the corresponding values below. Replace the existing later `out = ...` assignment too; adding a second assignment at the top would be overwritten. Do not change the collection logic.
-
 ### Random folds
 
 ```bash
@@ -315,7 +313,9 @@ python 11_predict_external_set_threshold_aware.py \
   --external-csv ../datasets/inxight_labelled_balanced.csv \
   --model-dir ./butina_outerfolds/all_model_results/fitted_models \
   --models imagemol_frozen__imagemol_resnet18_frozen_custom_mtl__outer,imagemol_frozen__imagemol_resnet18_frozen_regression__outer,custom_mtl_bab,dummy_mean_regression,dummy_prior_classification,lightgbm_mse_regression,lightgbm_mse_regression_threshold,logbb_pred_shaker_retrained \
-  --output-dir ./inxight_results/butina_outerfolds
+  --output-dir ./inxight_results/butina_outerfolds \
+  --smiles-col SMILES \
+  --imagemol-checkpoint ../tools/ImageMol.pth.tar
 ```
 
 ```bash
@@ -323,7 +323,9 @@ python 11_predict_external_set_threshold_aware.py \
   --external-csv ../datasets/inxight_labelled_balanced.csv \
   --model-dir ./random_outerfolds_bRo5/all_model_results/fitted_models \
   --models imagemol_frozen__imagemol_resnet18_frozen_custom_mtl__outer,imagemol_frozen__imagemol_resnet18_frozen_regression__outer,custom_mtl_bab,dummy_mean_regression,dummy_prior_classification,lightgbm_mse_regression,lightgbm_mse_regression_threshold,logbb_pred_shaker_retrained \
-  --output-dir ./inxight_results/random_outerfolds_bRo5
+  --output-dir ./inxight_results/random_outerfolds_bRo5 \
+  --smiles-col SMILES \
+  --imagemol-checkpoint ../tools/ImageMol.pth.tar
 ```
 
 ### External permutation statistics
@@ -510,7 +512,7 @@ python 22_evaluate_imagemol_bbbp_external.py \
 ### Hessian diagnostics
 
 ```bash
-python 24_check_loss_hessian.py
+python 23_check_loss_hessian.py
 ```
 
 ## 10. Calibration, rules and figure notebooks
@@ -524,7 +526,7 @@ Use these sources:
 | Setting | Value |
 |---|---|
 | Training matrix | `../datasets/druglike_b3db_labelled_butina_outerfolds.csv` |
-| Model directory | `./butina_outerfolds/all_model_results_main/fitted_models` |
+| Model directory | `./butina_outerfolds/all_model_results/fitted_models` |
 | Grouped SHAP summary | `./results/shap_analysis/butina_outerfolds/grouped_shap/grouped_shap_summary.csv` |
 | External rule dataset | `../datasets/inxight_labelled_unbalanced.csv` |
 | Selected outer fold | `0` |
@@ -554,22 +556,4 @@ Keep the explicit Inxight ImageMol model-ID mappings and the BBBP average-precis
 
 The output directory is `results/manuscript_tables/random_outerfolds_paper_numbered/`. Notebook 24 formats saved numerical results; it does not rerun model training or the statistical tests.
 
-## Provenance and remaining gaps in the historical command record
 
-| Command group | Primary evidence |
-|---|---|
-| 04, 05 and 07 | Each variant's training `run_manifest.json` |
-| 06 | Each `imagemol_frozen/manifest.json` and the supplied script defaults |
-| 08 | The selected random 100-trial and bRo5 GNN `run_manifest.json` argument dictionaries |
-| 09 | Supplied collector source, collected outputs and training/collected file identity checks |
-| 10 | Each `analysis_metadata.json`; successful exact replay with chunk size 250 |
-| 11 | Each external `prediction_manifest.json` |
-| 12 | Butina/bRo5 `01_eval/05_evaluation_config.json`; source-default reconstruction for the random aligned export |
-| 13 | Beta-sweep `run_manifest.json` and referenced final-parameter file |
-| 15–16 | Cluster and grouped-SHAP manifests; explicit relocation to `results/shap_analysis/` |
-| 18–21 | Native run/statistics manifests and saved source caches |
-| 22–23 | Supplied filtering script, exclusion audit and retained BBBP metadata |
-| 24 | `diagnostic_manifest.json` and supplied editable constants |
-| Notebooks | Supplied configuration/code and corresponding saved outputs |
-
-The archives do not establish the exact shell spelling/order, environment variables, notebook click order, or every unrecorded default. Additional historical ImageMol-only external invocations for Butina/bRo5 and the standalone Figure 5 creation step are not reconstructed as if they were logged. The output-directory normalizations above are explicit; they preserve the intended inputs/settings while matching the planned release layout.

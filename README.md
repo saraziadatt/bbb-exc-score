@@ -36,9 +36,9 @@ pip install -r requirements.txt
 
 Open: [final_model/bbb_exc_score.ipynb](./final_model/bbb_exc_score_predictions.ipynb)
 
-In the "Select input" cell, choose input_kind: `SMILES`, `CSV`, `3D SDF`, or `Descriptor CSV`. For file inputs, set `file` to your input file. For direct SMILES input, edit `smiles_space_separated`. For a SMILES CSV, set `smiles_column` to the appropriate column name. Predictions are outputted in the final cell and are saved as a `CSV` in `final_model/`
+Run this notebook with `final_model/` as the working directory. In the "Select input" cell, choose input_kind: `SMILES`, `CSV`, `3D SDF`, or `Descriptor CSV`. For file inputs, set `file` to your input file. For direct SMILES input, edit `smiles_space_separated`. For a SMILES CSV, set `smiles_column` to the appropriate column name. Predictions are outputted in the final cell and are saved as a `CSV` in `final_model/`
 
-The output includes predicted logBB, the BBBX score, the predicted BBB class, and processing or training-set selection flags. Compounds outside the training-sett selection criteria still receive predictionsn when processing succeeds. Invalid or uprocessable inputs remain in the output with the corresponding error message. 
+The output includes predicted logBB, the BBBX score, the predicted BBB class, and processing or training-set selection flags. Compounds outside the training-set selection criteria still receive predictions when processing succeeds. Invalid or unprocessable inputs remain in the output with the corresponding error message. 
 
 ---
 
@@ -77,7 +77,7 @@ The analysis scripts and notebooks are located in [scripts_and_results/](./scrip
   - [`butina_outerfolds/`](./scripts_and_results/butina_outerfolds/) — Butina cluster-separated training and evaluation results.
   - [`random_outerfolds_bRo5/`](./scripts_and_results/random_outerfolds_bRo5/) — Training and evaluation with expanded druglike criteria.
   - [`inxight_results/`](./scripts_and_results/inxight_results/) — External Inxight predictions and evaluations.
-  - [`shap_analysis/`](./scripts_and_results/shap_analysis/) — Descriptor clusters and grouped SHAP outputs.
+  - [`shap_analysis/`](./scripts_and_results/results/shap_analysis/) — Descriptor clusters and grouped SHAP outputs.
   - [`kpuu_transfer/`](./scripts_and_results/kpuu_transfer/) — Kp,uu transfer predictions and statistical analyses.
   - [`herg_mtl_vs_mse/`](./scripts_and_results/herg_mtl_vs_mse/) — hERG benchmark data, models, predictions, and statistics.
   - [`results/`](./scripts_and_results/results/) — Additional analysis outputs and compiled manuscript tables.
